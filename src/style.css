@@ -1,3 +1,223 @@
+/* Butterfly fly-in animation for greeting letters */
+.butterfly-greeting {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.2rem;
+  font-size: 3.2em;
+  font-weight: 800;
+  color: #fff;
+  line-height: 1.1;
+  align-items: flex-end;
+  min-height: 120px;
+  position: relative;
+}
+.butterfly-word {
+  opacity: 0;
+  position: relative;
+  display: inline-block;
+  animation: butterfly-fly-in 5s cubic-bezier(.68,-0.55,.27,1.55) forwards;
+  animation-delay: var(--animation-delay, 0s);
+  cursor: pointer;
+  transition: filter 0.2s, transform 0.2s;
+}
+.butterfly-word:hover {
+  filter: drop-shadow(0 0 8px #cd5ff8) brightness(1.2);
+  transform: scale(1.15) rotate(-8deg) !important;
+  z-index: 2;
+}
+.butterfly-word.main-name {
+  color: #cd5ff8;
+}
+.butterfly-greeting .wave {
+  font-size: 0.9em;
+  margin-left: 0.3em;
+}
+
+/* Keyframes for butterfly fly-in, using CSS variables for random paths */
+@keyframes butterfly-fly-in {
+  0% {
+    opacity: 0;
+    /* Start from a corner: bottom left, bottom right, top left, or top right */
+    transform: translate(var(--start-x, -60vw), var(--start-y, 60vh)) scale(0.7) rotate(-60deg);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(var(--mid1-x, -30vw), var(--mid1-y, 20vh)) scale(1.1) rotate(20deg);
+  }
+  40% {
+    transform: translate(var(--mid2-x, 10vw), var(--mid2-y, -10vh)) scale(0.9) rotate(-15deg);
+  }
+  60% {
+    transform: translate(var(--mid3-x, 0vw), var(--mid3-y, 5vh)) scale(1.05) rotate(10deg);
+  }
+  80% {
+    transform: translate(var(--mid4-x, 0vw), var(--mid4-y, 0vh)) scale(1.02) rotate(-5deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1) rotate(0deg);
+  }
+}
+/* Falling greeting animation */
+.falling-greeting-container {
+  width: 100%;
+  display: flex;
+  justify-content: flex-start;
+  align-items: flex-start;
+  min-height: 180px;
+  margin-bottom: 2rem;
+}
+.falling-greeting {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.2rem;
+  font-size: 3.2em;
+  font-weight: 800;
+  color: #fff;
+  line-height: 1.1;
+  align-items: flex-end;
+  min-height: 120px;
+}
+.fall-word {
+  opacity: 0;
+  position: relative;
+  display: inline-block;
+  /* Start far above the viewport for a raindrop effect */
+  transform: translateY(-120vh) scale(0.7) rotate(-10deg);
+  animation: fall-in 0.9s cubic-bezier(.68,-0.55,.27,1.55) forwards;
+}
+.fall-word:nth-child(1) { animation-delay: 0.05s; }
+.fall-word:nth-child(2) { animation-delay: 0.10s; }
+.fall-word:nth-child(3) { animation-delay: 0.15s; }
+.fall-word:nth-child(4) { animation-delay: 0.20s; }
+.fall-word:nth-child(5) { animation-delay: 0.25s; }
+.fall-word:nth-child(6) { animation-delay: 0.30s; }
+.fall-word:nth-child(7) { animation-delay: 0.35s; }
+.fall-word:nth-child(8) { animation-delay: 0.40s; }
+.fall-word:nth-child(9) { animation-delay: 0.45s; }
+.fall-word:nth-child(10) { animation-delay: 0.50s; }
+.fall-word:nth-child(11) { animation-delay: 0.55s; }
+.fall-word:nth-child(12) { animation-delay: 0.60s; }
+.fall-word:nth-child(13) { animation-delay: 0.65s; }
+.fall-word:nth-child(14) { animation-delay: 0.70s; }
+.fall-word:nth-child(15) { animation-delay: 0.75s; }
+.fall-word:nth-child(16) { animation-delay: 0.80s; }
+.fall-word:nth-child(17) { animation-delay: 0.85s; }
+.fall-word:nth-child(18) { animation-delay: 0.90s; }
+.fall-word:nth-child(19) { animation-delay: 0.95s; }
+.fall-word:nth-child(20) { animation-delay: 1.00s; }
+.fall-word:nth-child(21) { animation-delay: 1.05s; }
+.fall-word:nth-child(22) { animation-delay: 1.10s; }
+.fall-word:nth-child(23) { animation-delay: 1.15s; }
+.fall-word:nth-child(24) { animation-delay: 1.20s; }
+.fall-word:nth-child(25) { animation-delay: 1.25s; }
+.fall-word:nth-child(26) { animation-delay: 1.30s; }
+.fall-word:nth-child(27) { animation-delay: 1.35s; }
+.fall-word:nth-child(28) { animation-delay: 1.40s; }
+
+@keyframes fall-in {
+  0% {
+    opacity: 0;
+    transform: translateY(-120vh) scale(0.7) rotate(-10deg);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(20px) scale(1.15) rotate(8deg);
+  }
+  75% {
+    transform: translateY(-10px) scale(1.05) rotate(-3deg);
+  }
+  82% {
+    transform: translateY(0) scale(1) rotate(0deg);
+  }
+  88% {
+    transform: translateY(-6px) scale(0.98) rotate(-2deg);
+  }
+  94% {
+    transform: translateY(0) scale(1) rotate(0deg);
+  }
+  97% {
+    transform: translateY(-2px) scale(0.99) rotate(-1deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(0deg);
+  }
+}
+.falling-greeting .main-name {
+  color: #cd5ff8;
+}
+.falling-greeting .wave {
+  font-size: 0.9em;
+  margin-left: 0.3em;
+}
+
+@media (min-width: 768px) {
+  .home-header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+  }
+  .falling-greeting-container {
+    min-height: 200px;
+  }
+  .falling-greeting {
+    font-size: 4em;
+  }
+  .home-content .row {
+    flex-direction: column;
+  }
+  .home-header {
+    order: 1;
+  }
+  .col-md-5 {
+    order: 2;
+    margin-top: 2.5rem;
+    display: flex;
+    justify-content: flex-start;
+  }
+}
+/* HK Logo Custom Animation */
+.hk-logo {
+  display: inline-block;
+  font-size: 2.2rem;
+  font-weight: bold;
+  color: #fff;
+  letter-spacing: -0.2rem;
+  position: relative;
+  cursor: pointer;
+  user-select: none;
+}
+.hk-logo .h {
+  display: inline-block;
+}
+.hk-logo .k {
+  display: inline-block;
+  transform: rotate(-20deg) translate(4px, 2px);
+  transition: none;
+}
+.hk-logo {
+  transition: transform 0.7s cubic-bezier(.68,-0.55,.27,1.55);
+}
+.hk-logo:hover {
+  transform: rotate(360deg) scale(1.3);
+  animation: hk-bounce 0.7s;
+}
+@keyframes hk-bounce {
+  0% {
+    transform: scale(1) rotate(0deg);
+  }
+  30% {
+    transform: scale(1.4) rotate(120deg);
+  }
+  60% {
+    transform: scale(1.1) rotate(240deg);
+  }
+  100% {
+    transform: scale(1.0) rotate(360deg);
+  }
+}
 html {
   --section-background-color: linear-gradient(
     to bottom left,
@@ -268,6 +488,10 @@ button:focus {
   padding: 9rem 0 2rem !important;
   color: whitesmoke;
   text-align: left;
+  width: 100vw !important;
+  max-width: 100vw !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
 }
 
 .heading {
